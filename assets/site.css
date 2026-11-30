@@ -421,6 +421,7 @@ dialog{color:var(--fg)}
 .vtoggle button{min-width:30px; height:26px; padding:0 8px; border:0; background:none; color:#fff; font:inherit; cursor:pointer}
 .vtoggle button:hover{background:rgba(255,255,255,.12)}
 .vtoggle button[aria-pressed="true"]{background:#80d0c7; color:var(--teal-900)}
+html[data-only="c"] .vtoggle{display:none}   /* C안만 보기 (from the design system: variant_js ?only=c) */
 html:not([data-v="b"]) .v-b{display:none !important}
 html[data-v="b"] .v-a{display:none !important}
 

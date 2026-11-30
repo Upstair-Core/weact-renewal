@@ -1,0 +1,36 @@
+/* 디자인 시스템의 예시 페이지 (system/demo/*.html, tools/system.py): a real component cut from a C page, standing on its
+   own ground. Nothing here restyles the component; it only gives it a row to stand in. */
+body.demo{min-height:0}
+.demo-root{display:flow-root}
+.dm-row{padding:28px var(--rx) 34px var(--lx); background:var(--bg); color:var(--fg)}
+.dm-row + .dm-row{border-top:1px solid var(--ln)}
+.dm-lab{margin:0 0 18px; font:700 11px/1 var(--display); letter-spacing:.08em; color:var(--fg-3)}
+.dm-ink{background:#031b1f; color:#fff}
+.dm-ink .dm-lab{color:rgba(255,255,255,.55)}
+.dm-mist{background:#eef3f4; color:#062e33}
+.dm-mist .dm-lab{color:rgba(6,46,51,.6)}
+.dm-flat{padding:0 !important; background:none !important}
+.dm-flat .c-wait{margin-top:26px}
+.dm-tight{padding:36px 0 44px !important}
+.dm-tight .c-wait{margin-top:0}
+.dm-w{max-width:640px}
+.dm-pad{padding:40px var(--rx) 44px var(--lx)}
+.dm-pad .gcard{max-width:520px}
+.dm-row .btns,.dm-pad .btns{margin-top:0}
+.dm-pad .c-news + .btns{margin-top:24px}
+.dm-row .chips{padding:0}
+.dm-row .ptitle.wrap{padding:0 0 22px}
+.dm-row .ptitle + .sh{margin:28px 0 0}
+.dm-row .c-head{margin-bottom:0}
+.dm-row .tx > :first-child{margin-top:0}
+.dm-row .c-wait header{padding-top:22px}
+/* the masthead over a picture, and once more as it stands after a scroll */
+.dm-hero{position:relative; height:250px; background:#031b1f center/cover no-repeat}
+.dm-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(3,27,31,.62), rgba(3,27,31,.18))}
+.dm-under{padding-top:22px; padding-bottom:22px}
+.top.dm-static{position:relative; padding-left:0; padding-right:0}
+.top.dm-static::before{inset:0; background:var(--bg); box-shadow:0 1px 0 var(--ln); opacity:1}
+/* the rail, out of its fixed place */
+.dm-railbox{position:relative; display:flex; justify-content:center; padding:44px 0; background:linear-gradient(180deg, #031b1f, #0b3d43)}
+.dm-railbox.dm-day{background:#eef3f4}
+.dm-railbox .c-rail{position:relative; inset:auto; right:auto; top:auto; translate:none; display:block; height:300px}

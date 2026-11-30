@@ -11,7 +11,7 @@
 @font-face{font-family:"LINE Seed Sans";src:url(https://cdn.jsdelivr.net/npm/@fontpkg/line-seed-sans@1.1.1/LINESeedSans_XBd.ttf) format("truetype");font-weight:800;font-display:swap;unicode-range:U+0000-024F,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"LINE Seed Sans";src:url(https://cdn.jsdelivr.net/npm/@fontpkg/line-seed-sans@1.1.1/LINESeedSans_He.ttf) format("truetype");font-weight:900;font-display:swap;unicode-range:U+0000-024F,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD}
 
-/* C안 디자인 시스템 (site/system/, tools/system.py), in the form of 민규님's 위액트 서비스 디자인 시스템
+/* 위액트 디자인 시스템 (site/system/, tools/system.py), in the form of 민규님's 위액트 서비스 디자인 시스템
    (weact.chopchoo.com/system/): a top bar with the five sections, the pages of the current section on the left, a
    reading column. The frame keeps 민규님's neutral surfaces and round corners; C's own type, its ink (Teal 900) and its
    key colour take the place of the blue. The examples are C itself, square, in frames (sys.js). */
@@ -84,12 +84,80 @@ body.home .s-main{width:auto; max-width:1240px; margin:0 auto}
 
 /* cards */
 .cards{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:16px; margin-top:22px}
+.cards.two{grid-template-columns:repeat(2, minmax(0,1fr))}
 .card{display:grid; align-content:start; gap:4px; padding:20px; border-radius:22px; background:var(--bg2); color:var(--ink)}
 .card:hover{background:var(--bg3); text-decoration:none}
 .card b{font-size:17px; font-weight:800; letter-spacing:-.02em}
 .card span{font-size:14.5px; line-height:1.6; color:var(--ink2)}
-.card .thumb{display:flex; align-items:center; justify-content:center; height:150px; margin:-4px -4px 12px; border-radius:16px; background:#fff; overflow:hidden}
-.card .thumb img{width:100%; height:100%; object-fit:cover; object-position:0 0}
+/* a thumbnail is the component itself, cut out of its example at twice the pixels (tools/sys_shots.mjs), laid on the
+   colour behind it so a crop that is not 16:10 still fills the box */
+.thumb{display:block; aspect-ratio:16/10; border-radius:14px; background:#fff; overflow:hidden; box-shadow:inset 0 0 0 1px var(--line)}
+.thumb.wide{aspect-ratio:16/9}
+.thumb img{width:100%; height:100%; object-fit:contain}
+.thumb.wide img{object-fit:cover}
+.card .thumb{margin:-6px -6px 14px}
+.card .cn{font-size:12.5px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; letter-spacing:.02em}
+.card:hover .thumb img{transform:scale(1.015); transition:transform .3s ease}
+
+/* numbered groups: an eyebrow, the group's name with its count, one line, its pieces */
+.eyebrow{margin-top:72px; font-size:12.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+.eyebrow + h2{margin-top:6px}
+.s-main h2 small{margin-left:6px; font-size:.62em; font-weight:700; color:var(--ink2); vertical-align:.18em; letter-spacing:0}
+.grp > p:not(.eyebrow){margin-top:8px; color:var(--ink2)}
+.jump{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
+.jump a{display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 16px; border-radius:19px; background:var(--bg2); color:var(--ink); font-size:14.5px; font-weight:700}
+.jump a:hover{background:var(--bg3); text-decoration:none}
+.jump small{font-size:12.5px; color:var(--ink2); font-variant-numeric:tabular-nums}
+
+/* the index table: every component on one line, two columns, numbered */
+.it{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); margin-top:18px; border-radius:18px; overflow:hidden; box-shadow:0 0 0 1px var(--line)}
+.it-row{display:grid; grid-template-columns:30px 120px minmax(0,1fr); gap:14px; align-items:center; min-height:64px; padding:12px 18px; color:var(--ink);
+  box-shadow:inset 0 -1px 0 var(--line)}
+.it-row:nth-child(odd){box-shadow:inset 0 -1px 0 var(--line), inset -1px 0 0 var(--line)}
+.it-row:hover{background:var(--bg2); text-decoration:none}
+.it-n{font-size:12.5px; font-weight:700; color:var(--ink2); font-variant-numeric:tabular-nums}
+.it-name b{display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.35}
+.it-name small{display:block; font-size:12px; color:var(--ink2); line-height:1.4}
+.it-d{font-size:14px; line-height:1.5; color:var(--ink2)}
+
+/* the home: the four parts, then every group in one table */
+.ov{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; margin-top:20px}
+.ov a{display:grid; align-content:start; gap:4px; min-height:190px; padding:22px; border-radius:24px; background:var(--bg2); color:var(--ink)}
+.ov a:hover{background:var(--bg3); text-decoration:none}
+.ov-n{font-size:30px; font-weight:300; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+.ov b{margin-top:22px; font-size:20px; font-weight:800; letter-spacing:-.03em}
+.ov small{font-size:13px; font-weight:700; color:var(--accent)}
+.ov span:last-child{margin-top:6px; font-size:14px; line-height:1.6; color:var(--ink2)}
+.gt{margin-top:18px; border-radius:18px; overflow:hidden; box-shadow:0 0 0 1px var(--line)}
+.gt-row{display:grid; grid-template-columns:34px 200px minmax(0,1fr); gap:16px; align-items:center; padding:16px 20px}
+.gt-row + .gt-row{border-top:1px solid var(--line)}
+.gt-n{font-size:13px; font-weight:700; color:var(--ink2); font-variant-numeric:tabular-nums}
+.gt-h{color:var(--ink)}
+.gt-h b{display:block; font-size:16px; font-weight:800}
+.gt-h small{display:block; font-size:12.5px; color:var(--ink2)}
+.gt-l{display:flex; flex-wrap:wrap; gap:6px}
+.gt-l a{display:inline-flex; align-items:center; height:34px; padding:0 14px; border-radius:17px; background:var(--bg2); color:var(--ink); font-size:14px; font-weight:600}
+.gt-l a:hover{background:var(--bg3); text-decoration:none}
+
+/* pattern cards: a picture of the pattern, its number and name, where it is used and what it is made of */
+.pcs{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; margin-top:22px}
+.pc{display:grid; align-content:start; border-radius:24px; background:var(--bg2); color:var(--ink); overflow:hidden}
+.pc:hover{background:var(--bg3); text-decoration:none}
+.pc .thumb{border-radius:0; box-shadow:none}
+.pc-body{display:grid; gap:4px; padding:18px 22px 22px}
+.pc-n{font-size:12.5px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums}
+.pc b{font-size:20px; font-weight:800; letter-spacing:-.03em}
+.pc-l{font-size:14.5px; line-height:1.6; color:var(--ink2)}
+.pc dl{display:grid; grid-template-columns:56px minmax(0,1fr); gap:6px 12px; margin:14px 0 0; padding-top:14px; border-top:1px solid var(--line); font-size:13.5px; line-height:1.55}
+.pc dt{font-weight:700; color:var(--ink2)}
+.pc dd{margin:0}
+
+/* numbered rules (principles) */
+.steps{display:grid; gap:10px; margin-top:28px; counter-reset:st; max-width:780px}
+.steps li{display:grid; grid-template-columns:44px minmax(0,1fr); gap:4px 16px; padding:20px 22px; border-radius:20px; background:var(--bg2); list-style:none; counter-increment:st}
+.steps li::before{content:counter(st, decimal-leading-zero); grid-row:span 2; font-size:22px; font-weight:300; line-height:1.2; color:var(--accent); font-variant-numeric:tabular-nums}
+.steps b{font-size:17px; font-weight:800; letter-spacing:-.02em}
+.steps span{font-size:15px; line-height:1.65; color:var(--ink2)}
 
 /* home */
 .hero{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:40px; align-items:center; margin-top:16px; padding:48px; border-radius:36px; background:var(--bg2)}
@@ -105,6 +173,7 @@ body.home .s-main{width:auto; max-width:1240px; margin:0 auto}
 .hero-art .t-key{background:#0b6e78}
 .hero-art .t-mist{background:#eef3f4; color:#0b6e78}
 .hero-art b{font:900 clamp(34px, 4vw, 54px)/1 var(--sans); letter-spacing:-.04em}
+.hero-art .t-mist b{font-size:clamp(24px, 2.9vw, 40px)}
 .hero-art .arrow{display:block; width:44%; aspect-ratio:1; border-radius:50%; background:#80d0c7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h9M8.5 4.5 12 8l-3.5 3.5' fill='none' stroke='%23031b1f' stroke-width='1.6'/%3E%3C/svg%3E") center/48% no-repeat}
 .hero-acts{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px}
 .btn{display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:24px; background:var(--ink); color:#fff; font-size:15.5px; font-weight:700}
@@ -223,7 +292,7 @@ body.home .s-main{width:auto; max-width:1240px; margin:0 auto}
 .logos span{display:flex; align-items:center; justify-content:center; height:170px; border-radius:22px}
 .logos .night{background:#031b1f; color:#fff} .logos .day{background:#eef3f4; color:#062e33}
 .logos i{display:block; width:120px; aspect-ratio:800/452; background:currentColor; -webkit-mask:url(logo.png) center/contain no-repeat; mask:url(logo.png) center/contain no-repeat}
-.flow{display:grid; gap:8px; margin-top:18px; counter-reset:step; max-width:720px}
+.flow{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:18px; counter-reset:step}
 .flow li{position:relative; display:grid; grid-template-columns:34px minmax(0,1fr); gap:14px; align-items:start; padding:14px 18px; border-radius:18px; background:var(--bg2); list-style:none; counter-increment:step}
 .flow li::before{content:counter(step); display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:#fff; font-size:14px; font-weight:800}
 .flow b{display:block; font-size:16px; font-weight:800}
@@ -253,10 +322,20 @@ body.home .s-main{width:auto; max-width:1240px; margin:0 auto}
   .s-main{width:auto; margin:0}
   body.home .s-side{display:block}
 }
+@media (max-width:1100px) and (min-width:761px){
+  .ov{grid-template-columns:1fr 1fr}
+}
 @media (max-width:760px){
   .s-brand span{display:none}
   .hero{grid-template-columns:1fr; padding:28px 22px; border-radius:28px}
-  .big-cards,.dd,.fams,.logos{grid-template-columns:1fr}
+  .big-cards,.dd,.fams,.logos,.cards.two,.it,.pcs,.flow{grid-template-columns:1fr}
+  .it-row,.it-row:nth-child(odd){grid-template-columns:26px minmax(0,1fr); box-shadow:inset 0 -1px 0 var(--line)}
+  .it-d{grid-column:2}
+  .ov{grid-template-columns:1fr 1fr}
+  .ov a{min-height:0}
+  .ov b{margin-top:14px}
+  .gt-row{grid-template-columns:28px minmax(0,1fr); gap:10px 12px}
+  .gt-l{grid-column:2}
   .stage,.anat-stage{margin-left:-8px; margin-right:-8px; padding:16px 10px 20px; border-radius:22px}
   .specimen > div{grid-template-columns:1fr; gap:8px}
   .segs{flex-direction:column}
